@@ -3,8 +3,8 @@ class Wrex < Formula
 
   desc "Self-hosted autonomous AI agent with swarm support"
   homepage "https://gitlab.com/hitdevs/wrex"
-  url "https://gitlab.com/hitdevs/wrex/-/archive/v0.5.0/wrex-v0.5.0.tar.gz"
-  sha256 "aa420411db8f8cceb99d68728b4fd2f6fe34fc177924665a44d6e5e77f2471e4"
+  url "https://gitlab.com/hitdevs/wrex/-/archive/v0.5.1/wrex-v0.5.1.tar.gz"
+  sha256 "15eb742c369c0646e5b429b0f07474232ef344aef382e1c39ee8eeb26c5b455a"
   license "MIT"
   head "https://gitlab.com/hitdevs/wrex.git", branch: "main"
 
@@ -126,6 +126,6 @@ class Wrex < Formula
   end
 
   test do
-    assert_match "wrex 0.5.0", shell_output("#{bin}/wrex --version")
+    assert_match "wrex 0.5.1", shell_output("#{bin}/wrex --version")
   end
 end
