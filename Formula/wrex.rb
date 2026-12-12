@@ -126,6 +126,6 @@ class Wrex < Formula
   end
 
   test do
-    assert_match "wrex 0.5.4", shell_output("#{bin}/wrex --version")
+    assert_match "wrex #{version}", shell_output("#{bin}/wrex --version")
   end
 end
