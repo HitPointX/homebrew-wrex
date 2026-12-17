@@ -3,8 +3,8 @@ class Wrex < Formula
 
   desc "Self-hosted autonomous AI agent with swarm support"
   homepage "https://gitlab.com/hitdevs/wrex"
-  url "https://gitlab.com/hitdevs/wrex/-/archive/v0.6.0/wrex-v0.6.0.tar.gz"
-  sha256 "460bc87ad7533512e1da8437d7269fafb941417ae23c6b12e3160eb454342bf2"
+  url "https://gitlab.com/hitdevs/wrex/-/archive/v0.6.1/wrex-v0.6.1.tar.gz"
+  sha256 "616613d3a193069f7def6ae96693017080172d4fc0dc781299b4f7b823985e00"
   license "MIT"
   head "https://gitlab.com/hitdevs/wrex.git", branch: "main"
 
