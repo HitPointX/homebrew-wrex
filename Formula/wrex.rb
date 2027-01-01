@@ -3,14 +3,22 @@ class Wrex < Formula
 
   desc "Self-hosted autonomous AI agent with swarm support"
   homepage "https://gitlab.com/hitdevs/wrex"
-  url "https://gitlab.com/hitdevs/wrex/-/archive/v0.6.5/wrex-v0.6.5.tar.gz"
-  sha256 "d1e50dbc5d8dea071858bb32d81d855e2081ffdfbd43b825182323501e724d68"
+  url "https://gitlab.com/hitdevs/wrex/-/archive/v0.7.0/wrex-v0.7.0.tar.gz"
+  sha256 "a4cedb35d7a7d9a741b606e737f3027df08f6b6456fe1ca4e1f10740fc897cdb"
   license "MIT"
   head "https://gitlab.com/hitdevs/wrex.git", branch: "main"
 
+  depends_on "cmake" => :build # or Pillow's build compiles its own
+  depends_on "ninja" => :build
+  depends_on "pkgconf" => :build
   depends_on "rust" => :build
+  depends_on "freetype"
+  depends_on "jpeg-turbo"
   depends_on "libyaml"
   depends_on "python@3.11"
+  depends_on "webp"
+
+  uses_from_macos "zlib"
 
   # --- pure-Python wheels (platform-independent) ---
 
@@ -81,6 +89,12 @@ class Wrex < Formula
     sha256 "65a670b54fadf2268c9e1330133373c963eb779ee969e5cbad419ec2c21dce97"
   end
 
+  # Built from source against the image libraries above.
+  resource "pillow" do
+    url "https://files.pythonhosted.org/packages/ce/a4/9cc30690a394a8305e8be4c9036aa16d0dfddadd09079860b582f562496d/pillow-13.0.0.tar.gz"
+    sha256 "cdcd1ba258178f7356d74170c9a81ba4eab6a5d55748bc402a5a2a6fe6be3510"
+  end
+
   resource "pydantic" do
     url "https://files.pythonhosted.org/packages/fd/7b/122376b1fd3c62c1ed9dc80c931ace4844b3c55407b6fb2d199377c9736f/pydantic-2.13.4-py3-none-any.whl"
     sha256 "45a282cde31d808236fd7ea9d919b128653c8b38b393d1c4ab335c62924d9aba"
@@ -127,5 +141,7 @@ class Wrex < Formula
 
   test do
     assert_match "wrex #{version}", shell_output("#{bin}/wrex --version")
+    check = "from PIL import features as f; assert all(map(f.check, ['jpg', 'zlib', 'webp', 'freetype2']))"
+    system libexec/"bin/python", "-c", check
   end
 end
